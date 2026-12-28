@@ -4,8 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Xgo Local Log Reader v100.0 — read your own log files in your browser only. Nothing sent anywhere. Demo data only.">
-<title>Xgo Local Log Reader v100.0 — Demo</title>
+<meta name="version" content="1000.0">
+<meta name="description" content="Xgo Local Log Reader v1000.0 — read your own log files in your browser only. Nothing sent anywhere. Demo data only.">
+<title>Xgo Local Log Reader v1000.0 — Demo</title>
 <style>
 /* Spacing scale (v91–v100): one scale for the whole page */
 :root{
@@ -94,9 +95,64 @@ footer{color:var(--muted);font-size:13px;padding:var(--s5) 0 40px}
  pre{background:#fff;color:#000;border:1px solid #999;max-height:none}
 }
 </style>
+
+<style id="xgo-spec-v1000">
+/* Xgo new specifications v1000.0 (28 Dec 2026): left scrolling icon rail,
+   phone-first, no horizontal overflow, dark terminal rail/banner. */
+html,body{overflow-x:hidden;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{padding-left:56px}
+img,video,canvas,svg,table,pre{max-width:100%}
+pre{overflow-x:auto}
+.bottom-nav{left:56px}
+.xgo-rail{position:fixed;left:0;top:0;bottom:0;width:56px;z-index:999;
+  display:flex;flex-direction:column;align-items:stretch;gap:4px;
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+  background:#0b1220;color:#dbeafe;border-right:1px solid #1e3a5f;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.xgo-rail-brand{font-size:9px;font-weight:800;letter-spacing:.08em;text-align:center;
+  color:#4ade80;padding:2px 0 6px;line-height:1.3;overflow-wrap:anywhere}
+.xgo-rail-btn{appearance:none;border:1px solid transparent;background:transparent;
+  color:#dbeafe;cursor:pointer;border-radius:10px;min-height:48px;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:5px 1px;font:inherit}
+.xgo-rail-btn .xgo-rail-icon{font-size:18px;line-height:1}
+.xgo-rail-btn .xgo-rail-label{font-size:8.5px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.xgo-rail-btn:hover{background:#16263f}
+.xgo-rail-btn.active,.xgo-rail-btn[aria-current="page"]{background:#123524;border-color:#22c55e;color:#fff}
+.xgo-rail-btn:focus-visible{outline:3px solid #4ade80;outline-offset:1px}
+.xgo-spec-banner{margin:12px auto;max-width:1080px;width:calc(100% - 24px);
+  background:#0b1220;color:#e6edf5;border:1px solid #1e3a5f;border-left:4px solid #22c55e;
+  border-radius:12px;padding:12px 14px;line-height:1.5;overflow-wrap:anywhere;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.xgo-spec-banner strong{color:#4ade80}
+.xgo-spec-banner p{margin:4px 0}
+@media (max-width:480px){
+  body{padding-left:52px}
+  .bottom-nav{left:52px}
+  .xgo-rail{width:52px}
+  .xgo-spec-banner{width:calc(100% - 16px);margin:8px auto;font-size:13.5px;padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .xgo-rail-btn{transition:none}
+  html{scroll-behavior:auto}
+}
+@media print{.xgo-rail{display:none}body{padding-left:0}.bottom-nav{left:0}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#results-heading">Skip to results</a>
+<nav class="xgo-rail" id="xgo-rail" aria-label="Xgo icon rail">
+<div class="xgo-rail-brand">XGO<br>v1000.0</div>
+<button type="button" class="xgo-rail-btn" data-rail-scroll="input-card" aria-label="Go to your log input" title="Go to your log input"><span class="xgo-rail-icon" aria-hidden="true">▤</span><span class="xgo-rail-label">Log</span></button>
+<button type="button" class="xgo-rail-btn" data-rail-click="btn-sample" aria-label="Load the sample log" title="Load the sample log"><span class="xgo-rail-icon" aria-hidden="true">▶</span><span class="xgo-rail-label">Sample</span></button>
+<button type="button" class="xgo-rail-btn" data-rail-click="btn-analyse" aria-label="Analyse the log" title="Analyse the log"><span class="xgo-rail-icon" aria-hidden="true">✓</span><span class="xgo-rail-label">Analyse</span></button>
+<button type="button" class="xgo-rail-btn" data-rail-scroll="results-heading" aria-label="Go to results" title="Go to results"><span class="xgo-rail-icon" aria-hidden="true">▦</span><span class="xgo-rail-label">Results</span></button>
+<button type="button" class="xgo-rail-btn" data-rail-scroll="saved-card" aria-label="Go to saved analyses" title="Go to saved analyses"><span class="xgo-rail-icon" aria-hidden="true">▣</span><span class="xgo-rail-label">Saved</span></button>
+<button type="button" class="xgo-rail-btn" data-rail-scroll="xgo-spec" aria-label="Show honest limits and privacy" title="Show honest limits and privacy"><span class="xgo-rail-icon" aria-hidden="true">i</span><span class="xgo-rail-label">Limits</span></button>
+</nav>
+
 <header><div class="wrap head">
 <div class="brand">XGO <span>LOCAL LOG READER</span></div>
 <div class="row" style="margin-top:0">
@@ -104,6 +160,8 @@ footer{color:var(--muted);font-size:13px;padding:var(--s5) 0 40px}
 <button class="btn ghost small" id="btn-theme" type="button" aria-pressed="false">Dark mode</button>
 </div>
 </div></header>
+<section class="xgo-spec-banner" id="xgo-spec" aria-label="Version, honest limits and privacy"><p><strong>Xgo Local Log Reader · v1000.0</strong> — new specifications: left scrolling icon rail, phone-first layout, everything in line.</p><p><strong>Honest limits:</strong> demo / starter tool for your own logs only. It only reads the text you paste or the file you choose in this browser; it does no real network viewing, monitoring or blocking, no facial recognition, and it does not connect to any network or person.</p><p><strong>Local / offline privacy:</strong> local and offline-first: no network calls from this page, your log is analysed entirely in your browser, saved analyses stay on your device, and nothing is sent anywhere.</p></section>
+
 <section class="hero"><div class="wrap">
 <h1>Read your own logs, in your browser only.</h1>
 <p>Paste a log or upload a log file from <strong>your own system only</strong>. It is analysed entirely in this page — nothing is sent anywhere, nothing leaves your computer, no network connection is made.</p>
@@ -237,15 +295,15 @@ footer{color:var(--muted);font-size:13px;padding:var(--s5) 0 40px}
 <li><strong>Sample logs:</strong> invented demo data only, TEST-NET and private IP ranges only.</li>
 <li><strong>A pattern match is not proof of an attack.</strong> It only means the pattern's text appears in the log you supplied.</li>
 </ul>
-<p class="small muted">Xgo Local Log Reader v100.0 — Demo data only — Local only — Suggested price US$19.</p>
+<p class="small muted">Xgo Local Log Reader v1000.0 — Demo data only — Local only — Suggested price US$19.</p>
 <p class="small muted" id="local-note">Opened locally — this page runs in your browser only, with no network connection.</p>
 </section>
 </div></main>
-<footer><div class="wrap"><span id="footer-stamp">Xgo Local Log Reader v100.0</span> — Demo data only. Local only. Nothing sent anywhere.</div></footer>
+<footer><div class="wrap"><span id="footer-stamp">Xgo Local Log Reader v1000.0</span> — Demo data only. Local only. Nothing sent anywhere.</div></footer>
 <script>
 (function(){
 "use strict";
-var VERSION="100.0";
+var VERSION="1000.0";
 var MAX_CHARS=5000000;      /* 5,000,000 characters of pasted text */
 var MAX_LINES=200000;       /* lines analysed in one run */
 var MAX_FILE_BYTES=10*1024*1024; /* 10 MB upload guard */
@@ -713,8 +771,7 @@ function exportHtml(){if(!lastResult)return;var r=lastResult;
   +"<h2>Patterns</h2>\n<table><tr><th>Pattern</th><th>What it looks for</th><th>Matches</th><th>Level</th></tr>"+rows+"</table>\n"
   +"<h2>Top IPs</h2>\n<table><tr><th>IP</th><th>Times seen</th><th>Note</th></tr>"+ipRows+"</table>\n"
   +"<h2>Matching lines</h2>\n<pre>"+esc(r.matches.join("\n"))+"</pre>\n"
-  +"<p>Xgo Local Log Reader v"+VERSION+" — demo only, local only.</p>\n<footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
-</body>\n</html>";
+  +"<p>Xgo Local Log Reader v"+VERSION+" — demo only, local only.</p>\n<footer class=\"xgo-copyright\" style=\"text-align:center;font-size:12px;opacity:.7;padding:12px;\">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>\n</body>\n</html>";
  download("xgo-local-log-reader-report-v"+VERSION+".html",html,"text/html");
  el["export-note"].textContent="Full report exported locally — nothing sent anywhere.";
 }
@@ -972,5 +1029,55 @@ window.__xgoLogReader={
 };
 })();
 </script>
+<script id="xgo-spec-v1000-js">
+/* Xgo new specifications v1000.0: left icon rail wiring. Every rail button
+   either opens an existing page (by clicking that page's real nav control),
+   scrolls to an existing section, or clicks an existing in-app button.
+   No network calls are made here. */
+(function () {
+  "use strict";
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".xgo-rail-btn"));
+  function mark(btn) {
+    btns.forEach(function (b) {
+      b.classList.toggle("active", b === btn);
+      if (b === btn) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+  }
+  btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mark(btn);
+      var page = btn.getAttribute("data-rail-page");
+      var scrollId = btn.getAttribute("data-rail-scroll");
+      var clickId = btn.getAttribute("data-rail-click");
+      if (clickId) {
+        var c = document.getElementById(clickId);
+        if (c) { c.click(); return; }
+      }
+      if (page) {
+        var nav = document.querySelector(
+          '#mainNav button[data-page="' + page + '"], #nav button[data-page="' + page +
+          '"], .site-nav a[data-page="' + page + '"], a[data-page="' + page +
+          '"], button[data-page="' + page + '"]');
+        if (nav) { nav.click(); return; }
+        scrollId = scrollId || page;
+      }
+      if (scrollId) {
+        var el = document.getElementById(scrollId);
+        if (el) {
+          try {
+            if (typeof el.scrollIntoView === "function") {
+              el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          } catch (e) { /* older browsers: section is still reachable by scrolling */ }
+          return;
+        }
+      }
+      try { window.scrollTo(0, 0); } catch (e) {}
+    });
+  });
+})();
+</script>
+<footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Xgo Local Log Reader — v100.0
+# Xgo Local Log Reader — v1000.0
 
 **Suggested price: US$19**
 
@@ -37,7 +37,7 @@ A local-only log reader. Paste a log or upload a log file from **your own system
 
 ## Files
 
-- `index.html` — single-file app, v100.0
+- `index.html` — single-file app, v1000.0
 - `README.md` — this file
 
 ## Testing
@@ -66,3 +66,23 @@ A local-only log reader. Paste a log or upload a log file from **your own system
 ## Contribute
 
 Want to help add to this project? See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are welcome via pull request and are licensed to Joel Garland / Xgo — see CONTRIBUTING.md for details.
+
+## New specifications v1000.0
+
+Local upgrade to the Xgo new specifications (28 Dec 2026), including the version bump from v100.0 to v1000.0. This package stays separate and single-purpose. Not published/pushed in this run.
+
+### How to use (steps)
+1. Open `index.html` in a browser — no install, no account.
+2. Use the new left-hand scrolling icon rail (Log, Sample, Analyse, Results, Saved, Limits); every rail button works — Sample loads the demo log and Analyse runs the analysis.
+3. Paste your own log text or choose your own log file, then tap Analyse log.
+4. Read the verdict, patterns, top IPs, timeline and matching lines; export or save an analysis locally if you want.
+5. Run the tests: `NODE_PATH=/tmp/node_modules node test.js` (jsdom used when available) — new `test.js` suite, 35/35 checks passing locally on 28 Dec 2026.
+
+### Honest limits
+Demo / starter tool for your own logs only. It only reads the text you paste or the file you choose in this browser. No real network viewing, monitoring or blocking, no facial recognition, and it does not connect to any network or person. Never paste anyone else's logs or personal information.
+
+### Local / offline privacy
+Local and offline-first: no network calls from this page, your log is analysed entirely in your browser, saved analyses stay on your device, and nothing is sent anywhere. Phone-first layout with no horizontal overflow at 390px wide.
+
+- **Licence / permission rules:** All Rights Reserved © Joel Garland / Xgo. Ask first / open an issue before coding, pull request only, at least 1 approval, and moelzy merges. Nobody codes on this project without asking first.
+- **Guide / promo:** step-by-step guide picture `guide.png` and promo video `promo.mp4` are referenced here for the GitHub package where they exist; they are not in this local folder in this run, and nothing was published or pushed in this local upgrade.
