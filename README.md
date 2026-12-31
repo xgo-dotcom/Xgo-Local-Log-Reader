@@ -1,6 +1,6 @@
 # Xgo Local Log Reader — v1000.0
 
-**Suggested price: US$19**
+**Subscription: A$20/month
 
 A local-only log reader. Paste a log or upload a log file from **your own system only**, and analyse it entirely in your browser. Nothing is sent anywhere. No network connection. No fetch/XHR. No external resources.
 
@@ -39,6 +39,8 @@ A local-only log reader. Paste a log or upload a log file from **your own system
 
 - `index.html` — single-file app, v1000.0
 - `README.md` — this file
+
+Also included in this package: `.editorconfig` · `.gitattributes` · `.github` · `.gitignore` · `404.html` · `BRANCH-PROTECTION.md` · `CHANGELOG.md` · `CODEOWNERS` · `CODE_OF_CONDUCT.md` · `CONTRIBUTING.md` · `LICENSE` · `PRIVACY.md` · `SECURITY.md` · `SUPPORT.md` · `test.js` — support, privacy, security, licence and GitHub permission files where shown. Ask first / pull request only / only moelzy merges; never send passwords, card details or codes.
 
 ## Testing
 
@@ -86,3 +88,27 @@ Local and offline-first: no network calls from this page, your log is analysed e
 
 - **Licence / permission rules:** All Rights Reserved © Joel Garland / Xgo. Ask first / open an issue before coding, pull request only, at least 1 approval, and moelzy merges. Nobody codes on this project without asking first.
 - **Guide / promo:** step-by-step guide picture `guide.png` and promo video `promo.mp4` are referenced here for the GitHub package where they exist; they are not in this local folder in this run, and nothing was published or pushed in this local upgrade.
+
+## 👑 Subscribe — A$20/month (Stripe or PayPal, subscription only)
+
+- **Subscribe with Stripe — A$20/month:** live now — [subscribe safely on Stripe](https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00) (pay only on Stripe checkout).
+- **Subscribe with PayPal — A$20/month:** checkout being set up by the owner (not live yet, no payment taken here).
+- Subscription only — no one-off purchase. Software package + app included; cancel any time with Stripe (or PayPal once live).
+- Pay only on Stripe or PayPal checkout — never by bank transfer, gift card or code. No card details are entered in this app.
+- PayPal subscription checkout is still being set up by the owner; the Stripe link above is the live checkout. Owner bank/tax setup stays inside Stripe/PayPal only — never in chat or this repo.
+
+## Add to your phone Home Screen
+
+Open this package's `index.html` in your phone browser, then use **Add to Home Screen** (iPhone Safari: Share button; Android Chrome: browser menu) to keep an Xgo shortcut with the rest of your apps. This is a browser shortcut, not an App Store or Google Play install: it opens the same page, needs the file or hosted page to stay where it is, and does not change the honest demo/starter limits above. It never asks for your password, card details or one-time codes.
+
+
+## Support
+
+See `SUPPORT.md` for how to get help, the honest demo/starter limits, and the permission-only contribution rules (ask first, pull request only, only moelzy merges).
+
+See `PRIVACY.md` for what stays on your device, the external checkout/link rules, and the honest demo/starter limits (ask first, pull request only, only moelzy merges).
+
+
+## Package picture
+
+Xgo Local Log Reader uses the Xgo realistic professional v4 picture (deep navy/gold, adult presentation, no cartoon/kid look), embedded as the hero/guide picture in `index.html`. Image: AI-generated realistic picture — not a photograph. Honest limits: Demo / training tool only: not certified, not audited, not a security service, not military-grade, not….
